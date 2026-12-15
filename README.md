@@ -13,8 +13,19 @@ If you use older Strimzi versions, please use the version 0.1.x.
 
 ### Installation
 
-You can download one of the release binaries from one of the [GitHub releases](https://github.com/scholzj/strimzi-shutdown/releases) and use it.
-Alternatively, you can also use the provided container image to run it from a Kubernetes Pod or locally as a container.
+On macOS or Linux, install Strimzi Shutdown from the [Homebrew tap](https://github.com/scholzj/homebrew-tap):
+
+```sh
+brew install scholzj/tap/strimzi-shutdown
+```
+
+To install version 0.3.0 specifically, use the versioned formula:
+
+```sh
+brew install scholzj/tap/strimzi-shutdown@0.3.0
+```
+
+You can also download a binary from the [GitHub releases](https://github.com/scholzj/strimzi-shutdown/releases) or use the container image to run Strimzi Shutdown in a Kubernetes Pod or locally.
 
 ### Configuration options
 
@@ -133,7 +144,7 @@ spec:
           serviceAccountName: strimzi-shutdown
           containers:
             - name: strimzi-shutdown
-              image: ghcr.io/scholzj/strimzi-shutdown:v0.2.1
+              image: ghcr.io/scholzj/strimzi-shutdown:v0.3.0
               command:
                 - /strimzi-shutdown
                 - stop
@@ -154,7 +165,7 @@ spec:
           serviceAccountName: strimzi-shutdown
           containers:
             - name: strimzi-shutdown
-              image: ghcr.io/scholzj/strimzi-shutdown:v0.2.1
+              image: ghcr.io/scholzj/strimzi-shutdown:v0.3.0
               command:
                 - /strimzi-shutdown
                 - continue
