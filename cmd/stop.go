@@ -152,6 +152,11 @@ func runStopWithClients(name string, namespace string, timeout uint32, kube kube
 			return deleteDeploymentFn(kube.AppsV1(), name, "entity-operator", namespace, timeout)
 		})
 	}
+	if kafka.Spec.ExtraMetrics != nil {
+		deploymentDeletes = append(deploymentDeletes, func() error {
+			return deleteDeploymentFn(kube.AppsV1(), name, "extra-metrics", namespace, timeout)
+		})
+	}
 
 	if err = runDeleteWorkers(deploymentDeletes); err != nil {
 		return err

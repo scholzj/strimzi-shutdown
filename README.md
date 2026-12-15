@@ -33,7 +33,7 @@ Strimzi Shutdown supports several command line options:
 You can stop your Strimzi-based Apache Kafka cluster using the `stop` command.
 The `stop` command will execute the following steps:
 1. Pause the reconciliation of the Kafka cluster and wait for the Strimzi Cluster Operator to confirm it
-2. Stop all auxiliary tools (Cruise Control, Kafka Exporter, and Entity Operator)
+2. Stop any configured auxiliary tools (Cruise Control, Kafka Exporter, Entity Operator, and Extra Metrics)
 3. Stop all Kafka nodes with the broker role only
 4. Stop all Kafka nodes with the controller role
 
