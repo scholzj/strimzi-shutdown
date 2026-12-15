@@ -28,6 +28,7 @@ import (
 	k8sfake "k8s.io/client-go/kubernetes/fake"
 	appsv1client "k8s.io/client-go/kubernetes/typed/apps/v1"
 	corev1client "k8s.io/client-go/kubernetes/typed/core/v1"
+	k8stesting "k8s.io/client-go/testing"
 )
 
 type fakeKubeClients struct {
@@ -126,6 +127,44 @@ func TestRunStopWithClients_DeletesBrokerPoolsBeforeControllerPools(t *testing.T
 
 	if !reflect.DeepEqual(deletedPools, []string{"broker-pool", "controller-pool"}) {
 		t.Fatalf("unexpected pool deletion order: %v", deletedPools)
+	}
+}
+
+func TestRunStopWithClients_DeletesExtraMetricsWhenConfigured(t *testing.T) {
+	tests := []struct {
+		name         string
+		extraMetrics *kafkaapi.ExtraMetricsSpec
+	}{
+		{name: "configured", extraMetrics: &kafkaapi.ExtraMetricsSpec{}},
+		{name: "not configured"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			kube := k8sfake.NewSimpleClientset()
+			kafka := newKafkaResource("my-cluster", "ns", 3, 3, nil, newCondition("ReconciliationPaused", metav1.ConditionTrue))
+			kafka.Spec.ExtraMetrics = tt.extraMetrics
+			strimziClient := strimzifake.NewSimpleClientset(kafka)
+
+			if err := runStopWithClients(kafka.Name, kafka.Namespace, 123, kube, strimziClient); err != nil {
+				t.Fatalf("stop failed: %v", err)
+			}
+
+			actions := kube.Actions()
+			if tt.extraMetrics == nil {
+				if len(actions) != 0 {
+					t.Fatalf("expected no Kubernetes actions, got %v", actions)
+				}
+				return
+			}
+			if len(actions) != 1 {
+				t.Fatalf("expected one Kubernetes action, got %v", actions)
+			}
+			deletion, ok := actions[0].(k8stesting.DeleteAction)
+			if !ok || !deletion.Matches("delete", "deployments") || deletion.GetName() != "my-cluster-extra-metrics" || deletion.GetNamespace() != kafka.Namespace {
+				t.Fatalf("expected deletion of Deployment ns/my-cluster-extra-metrics, got %v", actions[0])
+			}
+		})
 	}
 }
 
