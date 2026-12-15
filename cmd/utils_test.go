@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	coreapi "github.com/scholzj/strimzi-go/pkg/apis/core.strimzi.io/v1"
-	kafkaapi "github.com/scholzj/strimzi-go/pkg/apis/kafka.strimzi.io/v1"
-	strimzifake "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned/fake"
+	coreapi "github.com/strimzi/go/pkg/apis/core.strimzi.io/v1"
+	kafkaapi "github.com/strimzi/go/pkg/apis/kafka.strimzi.io/v1"
+	strimzifake "github.com/strimzi/go/pkg/client/clientset/versioned/fake"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

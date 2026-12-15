@@ -20,10 +20,10 @@ import (
 	"reflect"
 	"testing"
 
-	kafkaapi "github.com/scholzj/strimzi-go/pkg/apis/kafka.strimzi.io/v1"
-	strimzi "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned"
-	strimzifake "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned/fake"
 	"github.com/spf13/cobra"
+	kafkaapi "github.com/strimzi/go/pkg/apis/kafka.strimzi.io/v1"
+	strimzi "github.com/strimzi/go/pkg/client/clientset/versioned"
+	strimzifake "github.com/strimzi/go/pkg/client/clientset/versioned/fake"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	k8sfake "k8s.io/client-go/kubernetes/fake"
 	appsv1client "k8s.io/client-go/kubernetes/typed/apps/v1"

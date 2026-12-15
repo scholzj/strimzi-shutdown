@@ -19,9 +19,9 @@ import (
 	"context"
 	"testing"
 
-	strimzi "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned"
-	strimzifake "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned/fake"
 	"github.com/spf13/cobra"
+	strimzi "github.com/strimzi/go/pkg/client/clientset/versioned"
+	strimzifake "github.com/strimzi/go/pkg/client/clientset/versioned/fake"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
