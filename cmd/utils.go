@@ -23,8 +23,8 @@ import (
 	"path/filepath"
 	"time"
 
-	kafkaapi "github.com/scholzj/strimzi-go/pkg/apis/kafka.strimzi.io/v1"
-	strimzi "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned"
+	kafkaapi "github.com/strimzi/go/pkg/apis/kafka.strimzi.io/v1"
+	strimzi "github.com/strimzi/go/pkg/client/clientset/versioned"
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/fields"

@@ -7,7 +7,7 @@ It is intentionally practical and biased toward the conventions already present 
 
 - Language: Go
 - Module: `github.com/scholzj/strimzi-shutdown`
-- Go version: `1.25.0`
+- Go version: `1.27.0`
 - Dependency baseline: `github.com/scholzj/strimzi-go v0.8.0`, Kubernetes modules `v0.35.2`
 - App type: small Cobra-based CLI for stopping and restarting Strimzi Kafka clusters
 - Main packages:
@@ -163,10 +163,10 @@ go mod tidy -v
 
 ## CI Behavior To Match
 
-- `.github/workflows/pr.yaml` runs on Go `1.25.x` and executes:
+- `.github/workflows/pr.yaml` runs on Go `1.27.x` and executes:
   - `make build`
   - `make test`
-- `.github/workflows/build.yaml` runs on Go `1.25.x` and executes:
+- `.github/workflows/build.yaml` runs on Go `1.27.x` and executes:
   - `make build`
   - `make test`
   - multi-platform `go build` loops

@@ -20,8 +20,8 @@ import (
 	"fmt"
 	"log"
 
-	strimzi "github.com/scholzj/strimzi-go/pkg/client/clientset/versioned"
 	"github.com/spf13/cobra"
+	strimzi "github.com/strimzi/go/pkg/client/clientset/versioned"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
